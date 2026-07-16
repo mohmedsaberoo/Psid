@@ -1,0 +1,405 @@
+/* =====================================================
+   ERP CRUD Product App — style.css
+   فكرة التصميم: شبه "دفتر أستاذ" (ledger) بسيط ونضيف،
+   خطوط عريضة للعناوين، وأرقام بخط Mono عشان تتحط زي
+   جداول المحاسبة الحقيقية.
+   ===================================================== */
+
+:root {
+  /* الألوان الأساسية */
+  --bg: #F4F5F9;
+  --surface: #FFFFFF;
+  --border: #E3E6EE;
+
+  --ink: #1F2430;
+  --ink-soft: #6B7280;
+
+  --navy: #1E293B;
+  --navy-soft: #334155;
+
+  --green: #2F6F4E;
+  --green-soft: #E7F1EC;
+
+  --terracotta: #B3452C;
+  --terracotta-soft: #F7E9E5;
+
+  --amber: #B4832B;
+  --amber-soft: #FBF1DF;
+
+  /* خطوط */
+  --font-display: 'Tajawal', sans-serif;
+  --font-body: 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ظلال ونصف قطر */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(30, 41, 59, 0.04), 0 8px 24px rgba(30, 41, 59, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== الهيدر ===== */
+.topbar {
+  background: var(--navy);
+  padding: 22px clamp(20px, 5vw, 56px);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.topbar__logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.topbar__titles h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: #fff;
+  margin: 0 0 2px;
+}
+
+.topbar__titles p {
+  margin: 0;
+  color: #A7B0C0;
+  font-size: 0.85rem;
+}
+
+/* ===== الصفحة الرئيسية ===== */
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) clamp(20px, 5vw, 56px) 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ===== شريط الإحصائيات ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-inline-start: 4px solid var(--navy);
+}
+
+.stat-card--count { border-inline-start-color: var(--navy); }
+.stat-card--qty   { border-inline-start-color: var(--amber); }
+.stat-card--value { border-inline-start-color: var(--green); }
+
+.stat-card__label {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.stat-card__value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+/* ===== كارت عام ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0 0 16px;
+  color: var(--navy);
+}
+
+/* ===== فورم الإضافة ===== */
+.product-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.field input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: #FBFCFE;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--navy-soft);
+  box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.12);
+  background: #fff;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 20px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+.form-error {
+  margin: 12px 2px 0;
+  color: var(--terracotta);
+  font-size: 0.85rem;
+  background: var(--terracotta-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+/* ===== كارت الجدول ===== */
+.table-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.table-card__head .card__title {
+  margin: 0;
+}
+
+.table-card__count {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+.table-wrapper {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.products-table thead th {
+  text-align: start;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--border);
+  padding: 10px 12px;
+}
+
+.products-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.products-table tbody tr:hover {
+  background: #FAFBFD;
+}
+
+.products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.col-price, .col-qty, .col-total {
+  font-family: var(--font-mono);
+  color: var(--navy-soft);
+}
+
+.product-row__name {
+  font-weight: 600;
+}
+
+.col-actions {
+  white-space: nowrap;
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-btn--edit:hover {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+}
+
+.icon-btn--delete:hover {
+  background: var(--terracotta-soft);
+  border-color: var(--terracotta);
+}
+
+.icon-btn--save {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.icon-btn--cancel:hover {
+  background: #F1F2F5;
+}
+
+/* حقول التعديل جوه الصف */
+.edit-input {
+  width: 100%;
+  border: 1px solid var(--navy-soft);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.edit-input--number {
+  font-family: var(--font-mono);
+}
+
+/* رسالة القائمة الفارغة */
+.empty-msg {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 34px 10px;
+  font-size: 0.92rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== الفوتر ===== */
+.footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px) 40px;
+  text-align: center;
+}
+
+.footer__thanks {
+  font-size: 0.88rem;
+  color: var(--navy-soft);
+  background: var(--green-soft);
+  border: 1px solid #D3E6DC;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  line-height: 1.9;
+}
+
+.footer__meta {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* ===== استجابة للموبايل ===== */
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn--primary {
+    width: 100%;
+  }
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
